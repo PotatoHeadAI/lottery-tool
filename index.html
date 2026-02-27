@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎰 马铃薯头抽奖小工具</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-gift"></i>
+                <h1>🎰 马铃薯头抽奖小工具</h1>
+            </div>
+            <p class="subtitle">简单 · 公平 · 有趣的在线抽奖工具</p>
+        </header>
+
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <!-- 左侧：输入区 -->
+            <section class="input-section">
+                <div class="card">
+                    <h2><i class="fas fa-users"></i> 参与者名单</h2>
+                    <div class="form-group">
+                        <label for="participants">输入参与者（每行一个名字）：</label>
+                        <textarea id="participants" placeholder="例如：
+张三
+李四
+王五
+赵六
+...">张三
+李四
+王五
+赵六
+陈七
+刘八
+黄九
+周十</textarea>
+                        <div class="counter">
+                            <span id="count">8</span> 个参与者
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="prize-count">抽奖数量：</label>
+                        <div class="slider-container">
+                            <input type="range" id="prize-count" min="1" max="10" value="3">
+                            <span id="prize-value">3</span> 个中奖名额
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>抽奖模式：</label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="mode" value="random" checked>
+                                <span class="radio-custom"></span>
+                                <span>随机抽奖</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="mode" value="weighted">
+                                <span class="radio-custom"></span>
+                                <span>概率加权</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="mode" value="exclude">
+                                <span class="radio-custom"></span>
+                                <span>排除已中奖</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <button id="start-lottery" class="btn-primary">
+                        <i class="fas fa-play"></i> 开始抽奖！
+                    </button>
+                </div>
+            </section>
+
+            <!-- 右侧：结果区 -->
+            <section class="result-section">
+                <div class="card">
+                    <h2><i class="fas fa-trophy"></i> 抽奖结果</h2>
+                    <div class="lottery-animation" id="animation-area">
+                        <div class="wheel-container">
+                            <div class="wheel" id="wheel">
+                                <div class="wheel-inner">
+                                    <div class="wheel-text">等待抽奖...</div>
+                                </div>
+                            </div>
+                            <div class="pointer"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="winners-container">
+                        <h3><i class="fas fa-crown"></i> 中奖者名单</h3>
+                        <div class="winners-list" id="winners-list">
+                            <div class="empty-state">
+                                <i class="fas fa-star"></i>
+                                <p>点击"开始抽奖"按钮，幸运儿将在这里出现！</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button id="reset-btn" class="btn-secondary">
+                            <i class="fas fa-redo"></i> 重置
+                        </button>
+                        <button id="export-btn" class="btn-secondary">
+                            <i class="fas fa-download"></i> 导出结果
+                        </button>
+                        <button id="history-btn" class="btn-secondary">
+                            <i class="fas fa-history"></i> 历史记录
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- 历史记录模态框 -->
+        <div class="modal" id="history-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-history"></i> 抽奖历史记录</h3>
+                    <button class="close-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="history-list" id="history-list">
+                        <div class="empty-history">
+                            <i class="fas fa-scroll"></i>
+                            <p>暂无抽奖历史记录</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <p>🎰 马铃薯头抽奖小工具 | 简单公平的在线抽奖解决方案</p>
+            <p class="copyright">© 2026 PotatoHeadAI · 使用HTML5/CSS3/JavaScript构建</p>
+        </footer>
+    </div>
+
+    <!-- 音效（可选） -->
+    <audio id="spin-sound" preload="auto">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-winning-chimes-2015.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="win-sound" preload="auto">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-winning-chimes-2015.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="js/lottery.js"></script>
+</body>
+</html>
